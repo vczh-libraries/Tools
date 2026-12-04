@@ -2,19 +2,19 @@
 
 # Orders
 
-- Proactively remove code made redundant by refactoring [36]
+- Proactively remove code made redundant by refactoring [37]
 - Keep design documentation aligned with code after refactoring [35]
-- Verify generated artifacts with downstream consumer checks [34]
+- Verify generated artifacts with downstream consumer checks [35]
 - Process staged tasks one by one with verification [28]
 - Extract abstractions only for real shared behavior [27]
 - Port fixes from imports to source repositories [23]
 - Verify and localize portability on every target OS [22]
 - Fix behavior at the owning state instead of patching symptoms [18]
-- Crash early instead of adding error-tolerance fallbacks [16]
+- Crash early instead of adding error-tolerance fallbacks [18]
 - Validate expectations against implementation and existing tests [16]
 - Make `Stop()` drain asynchronous work before returning [8]
+- Respect explicitly limited verification scope [7]
 - Treat environment correlation as evidence, not a cause [6]
-- Respect explicitly limited verification scope [6]
 - Do not assume async callback owners are heap allocated [5]
 - Use `WString::IndexOf` with `wchar_t` (not `const wchar_t*`) [4]
 - Use `collections::BinarySearchLambda` on contiguous buffers (guard empty) [4]
@@ -26,6 +26,8 @@
 - Keep encoding and exception adapters at the C++/JavaScript boundary [3]
 - Treat Debug memory leak dumps as required failures [3]
 - Derive behavior thresholds from named constants [3]
+- Commit consumed event state before reentrant callbacks [3]
+- Tie asynchronous assertions to fresh completion events [3]
 - Capture dependent lambdas explicitly [2]
 - Use `ERROR_MESSAGE_PREFIX` for meaningful `CHECK_ERROR` / `CHECK_FAIL` messages [2]
 - Prefer simple calls before interface casts [2]
@@ -35,7 +37,6 @@
 - Sort serialization metadata by deterministic keys, not pointer addresses [2]
 - Reuse existing library algorithms before writing local equivalents [2]
 - Guard optional Workflow values with explicit conditionals [2]
-- Commit consumed event state before reentrant callbacks [2]
 - Avoid references into containers when mutating them [2]
 - Preserve an existing `Ptr` counter across asynchronous ownership handoffs [2]
 - Group non-template C++ implementations by class in `.cpp` files [2]
@@ -75,7 +76,7 @@
 - Keep knowledge bases focused on reusable library contracts [1]
 - Validate invariants after complete update transactions [1]
 - Preserve active browser hosts during DOM reconciliation [1]
-- Tie asynchronous assertions to fresh completion events [1]
+- Distinguish a missing remote snapshot from a valid empty snapshot [1]
 
 # Refinements
 
@@ -385,6 +386,8 @@ Consolidate shared helper compilation in the existing shared inventory after che
 
 When several overloads need the same policy, implement it in the general overload and make convenience overloads delegate. Remove duplicated post-processing from the convenience path so copying or validation happens once for every caller.
 
+When removing a broad pre-change hook, trace its call sites and remove the flags, accessors and guards that served it alone. Preserve independently used operations and ordinary post-change events. Use existing observation points to uphold the surviving public contract.
+
 ## Keep design documentation aligned with code after refactoring
 
 When a refactoring changes architecture or behavior, update the corresponding design documents in the same task rather than deferring it. After a structural change, re-read the related documents and reconcile anything that became misaligned (for example, descriptions of a transport path that no longer exists). Treat documentation drift left by a previous refactoring as part of the current cleanup.
@@ -616,3 +619,7 @@ Arm a bounded observer before the action whose completion an assertion depends o
 Prepare the fixture and inputs before timing, and start each traversal with fresh state. Keep I/O, output collection and correctness checks outside the timed interval. Use the same optimized build settings, workload and repetition count for each variant. Report elapsed totals with their units and pass count.
 
 For attribution, vary one part of the algorithm at a time. Interleave repeated runs on the same machine, rotate their order and compare medians. Collect operation counts and verify output equivalence in a separate instrumented run so instrumentation cannot distort timing.
+
+## Distinguish a missing remote snapshot from a valid empty snapshot
+
+When a connection can substitute a remote service for a local one, define when the remote value becomes authoritative. A complete snapshot with zero items can be a valid remote value. On replacement, invalidate the previous connection’s snapshot and pending writers even if a disconnect event was skipped. Install the new state before notifying listeners so a synchronous read inside the callback observes the selected source.
