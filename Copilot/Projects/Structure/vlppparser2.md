@@ -5,11 +5,11 @@ Here is the list of all unit test projects under this solution and they are exec
 - ParserTest_AstGen
 - ParserTest_AstParserGen
 - ParserTest_LexerAndParser
-- ParserTest_LexerAndParser_Generated
 - ParserTest_ParserGen
 - ParserTest_ParserGen_Compiler
-- ParserTest_ParserGen_Generated
 - BuiltInTest_Compiler
+- ParserTest_LexerAndParser_Generated
+- ParserTest_ParserGen_Generated
 - BuiltInTest_Json
 - BuiltInTest_Xml
 - BuiltInTest_Workflow
