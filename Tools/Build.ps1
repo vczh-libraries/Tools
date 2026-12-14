@@ -222,7 +222,7 @@ try {
             Write-Host "  Regex      : $time_vlpp_regex, Elapsed: $((New-TimeSpan $time_vlpp_regex $time_vlpp_reflection).ToString())"
             Write-Host "  Reflection : $time_vlpp_reflection, Elapsed: $((New-TimeSpan $time_vlpp_reflection $time_vlpp_parser).ToString())"
             Write-Host "  Parser     : $time_vlpp_parser, Elapsed: $((New-TimeSpan $time_vlpp_parser $time_vlpp_parser2).ToString())"
-            Write-Host "  Parser2    : $time_vlpp_parser, Elapsed: $((New-TimeSpan $time_vlpp_parser2 $time_workflow).ToString())"
+            Write-Host "  Parser2    : $time_vlpp_parser2, Elapsed: $((New-TimeSpan $time_vlpp_parser2 $time_workflow).ToString())"
             Write-Host "Workflow     : $time_workflow, Elapsed: $((New-TimeSpan $time_workflow $time_gacui).ToString())"
             Write-Host "GacUI        : $time_gacui, Elapsed: $((New-TimeSpan $time_gacui $time_release).ToString())"
             Write-Host "Release      : $time_release, Elapsed: $((New-TimeSpan $time_release $time_finished).ToString())"
